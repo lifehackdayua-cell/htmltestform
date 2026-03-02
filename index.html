@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відправка даних до n8n</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100-vh; 
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+        form { 
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex; 
+            flex-direction: column; 
+            width: 100%;
+            max-width: 350px; 
+            gap: 15px; 
+        }
+        h3 { margin-top: 0; color: #333; text-align: center; }
+        label { font-size: 0.9rem; color: #666; margin-bottom: -10px; }
+        input, textarea, button { 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 5px rgba(74,144,226,0.3);
+        }
+        button { 
+            background-color: #4A90E2; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #357ABD; }
+        textarea { resize: vertical; min-height: 100px; }
+    </style>
+</head>
+<body>
+
+    <form id="webhookForm">
+        <h3>Залишити запитання</h3>
+        
+        <label for="name">Ваше ім'я</label>
+        <input type="text" id="name" name="name" placeholder="Олександр" required>
+        
+        <label for="tg_user_id">Telegram User ID</label>
+        <input type="text" id="tg_user_id" name="tg_user_id" placeholder="Наприклад: 12345678" required>
+        
+        <label for="question">Ваше питання</label>
+        <textarea id="question" name="question" placeholder="Напишіть ваше питання тут..." required></textarea>
+        
+        <button type="submit" id="submitBtn">Відправити запит</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('webhookForm');
+        const btn = document.getElementById('submitBtn');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Замініть на ваш Webhook URL (Production URL для фінальної версії)
+            const WEBHOOK_URL = 'https://elijah.thebeststore.website/webhook/398d2819-0798-4a4b-88ab-35f0d51e4e6e'; 
+
+            btn.disabled = true;
+            btn.innerText = 'Відправка...';
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Запит успішно відправлено!');
+                    form.reset();
+                } else {
+                    alert('Помилка сервера. Спробуйте пізніше.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Не вдалося з’єднатися з сервером.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Відправити запит';
+            }
+        });
+    </script>
+</body>
+</html>
