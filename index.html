@@ -3,290 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Професійна автоматизація | Ваші послуги</title>
-    <!-- Підключення сучасного шрифту -->
+    <title>Професійна автоматизація бізнесу | SystemFlow</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Базові змінні для кольорів */
         :root {
-            --primary-color: #4A90E2;
-            --primary-hover: #357ABD;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #0f172a;
             --bg-light: #f8fafc;
-            --bg-dark: #1e293b;
+            --white: #ffffff;
             --text-main: #334155;
             --text-light: #64748b;
-            --white: #ffffff;
+            --accent: #10b981; /* Зелений для результатів кейсів */
             --radius: 12px;
             --shadow: 0 10px 25px rgba(0,0,0,0.05);
         }
 
-        /* Загальні стилі */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            line-height: 1.6;
-            background-color: var(--bg-light);
-            scroll-behavior: smooth; /* Плавне прокручування */
-        }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); background: var(--bg-light); line-height: 1.6; scroll-behavior: smooth; }
 
         /* Навігація */
-        header {
-            background-color: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
-        .nav-links a {
-            margin-left: 30px;
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--primary-color); }
-        .nav-btn {
-            background-color: var(--primary-color);
-            color: var(--white) !important;
-            padding: 10px 20px;
-            border-radius: 8px;
-        }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links a { margin-left: 30px; text-decoration: none; color: var(--text-main); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-btn { background: var(--primary); color: var(--white) !important; padding: 10px 20px; border-radius: 8px; }
 
-        /* Герой-секція (Головний екран) */
-        .hero {
-            margin-top: 80px;
-            padding: 100px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);
-        }
-        .hero h1 {
-            font-size: 3rem;
-            color: var(--bg-dark);
-            margin-bottom: 20px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .btn-large {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: var(--white);
-            padding: 15px 35px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background 0.3s;
-            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
-        }
-        .btn-large:hover { background-color: var(--primary-hover); }
+        /* Головний екран */
+        .hero { margin-top: 80px; padding: 120px 20px; text-align: center; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+        .hero h1 { font-size: 3.5rem; color: var(--secondary); margin-bottom: 20px; max-width: 900px; margin: 0 auto 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 40px; max-width: 600px; margin: 0 auto 40px; }
+        .btn-large { display: inline-block; background: var(--primary); color: var(--white); padding: 16px 40px; font-size: 1.1rem; font-weight: 600; text-decoration: none; border-radius: 8px; transition: background 0.3s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .btn-large:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
-        /* Секція послуг */
-        .services {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 50px;
-            color: var(--bg-dark);
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .card {
-            background: var(--white);
-            padding: 40px 30px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        .card:hover { transform: translateY(-5px); }
-        .card-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-        .card h3 { margin-bottom: 15px; color: var(--bg-dark); }
-        .card p { color: var(--text-light); }
+        /* Загальні стилі секцій */
+        .section-wrapper { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 15px; color: var(--secondary); }
+        .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 60px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
 
-        /* Секція Контактів (Форма) */
-        .contact {
-            padding: 80px 20px;
-            background-color: var(--bg-dark);
-            color: var(--white);
-        }
-        .contact .section-title { color: var(--white); }
-        .form-container {
-            max-width: 500px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
+        /* Послуги (Grid) */
+        .grid-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .service-card { background: var(--white); padding: 40px 30px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s; border-top: 4px solid transparent; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-top-color: var(--primary); }
+        .icon-wrap { font-size: 2.5rem; margin-bottom: 20px; display: inline-block; padding: 15px; background: #eff6ff; border-radius: 12px; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--secondary); }
+        .service-card p { color: var(--text-light); margin-bottom: 20px; }
         
-        /* Стилі форми (адаптовані з вашого коду) */
+        /* Теги технологій */
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+        .tech-tag { background: #f1f5f9; color: #475569; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+
+        /* Кейси (Портфоліо) */
+        .cases-section { background-color: var(--white); }
+        .grid-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .case-card { background: var(--bg-light); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; border: 1px solid #e2e8f0; }
+        .case-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .case-content { padding: 30px; }
+        .case-content h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--secondary); }
+        .case-result { font-weight: 600; color: var(--accent); margin-top: 15px; margin-bottom: 15px; display: block; }
+
+        /* Форма */
+        .contact-section { background: var(--secondary); color: var(--white); padding: 100px 20px; }
+        .contact-section .section-title, .contact-section .section-subtitle { color: var(--white); }
+        .contact-section .section-subtitle { opacity: 0.8; }
+        .form-container { max-width: 550px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: var(--radius); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
         form { display: flex; flex-direction: column; gap: 20px; }
-        .form-container h3 { 
-            margin-top: 0; 
-            color: var(--bg-dark); 
-            text-align: center; 
-            font-size: 1.5rem; 
-            margin-bottom: 10px;
-        }
-        .form-container p.subtitle {
-            text-align: center;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-        }
-        label { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: -15px; }
-        input, textarea { 
-            padding: 14px; 
-            border: 1px solid #cbd5e1; 
-            border-radius: 8px;
-            font-size: 1rem;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-main);
-        }
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: var(--white);
-            box-shadow: 0 0 0 3px rgba(74,144,226,0.1);
-        }
+        label { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: -10px; }
+        input, textarea { padding: 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; font-family: inherit; background: var(--bg-light); color: var(--secondary); transition: border-color 0.3s; }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
         textarea { resize: vertical; min-height: 120px; }
-        button[type="submit"] { 
-            background-color: var(--primary-color); 
-            color: var(--white); 
-            border: none; 
-            padding: 15px;
-            border-radius: 8px;
-            cursor: pointer; 
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        button[type="submit"]:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
-        button[type="submit"]:disabled { background-color: #94a3b8; cursor: not-allowed; transform: none; }
+        button[type="submit"] { background: var(--primary); color: var(--white); border: none; padding: 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.3s; margin-top: 10px; }
+        button[type="submit"]:hover { background: var(--primary-hover); }
+        button[type="submit"]:disabled { background: #94a3b8; cursor: not-allowed; }
 
-        /* Футер */
-        footer {
-            text-align: center;
-            padding: 30px;
-            background-color: #0f172a;
-            color: #94a3b8;
-        }
+        footer { text-align: center; padding: 30px; background: #020617; color: #64748b; }
 
-        /* Адаптивність (Мобайл) */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .nav-links a:not(.nav-btn) { display: none; } /* Ховаємо звичайні лінки на мобільному, залишаємо кнопку */
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links a:not(.nav-btn) { display: none; }
             .form-container { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Навігація -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">AutoTech PRO</a>
+            <a href="#" class="logo">SystemFlow</a>
             <div class="nav-links">
-                <a href="#services">Послуги</a>
+                <a href="#solutions">Рішення для бізнесу</a>
+                <a href="#cases">Кейси</a>
                 <a href="#contact" class="nav-btn">Обговорити проект</a>
             </div>
         </div>
     </header>
 
-    <!-- Головний екран -->
     <section class="hero">
-        <h1>Автоматизація бізнесу та налаштування серверів</h1>
-        <p>Звільніть свій час для важливих завдань. Я допомагаю інтегрувати сервіси, налаштовувати n8n, створювати Telegram-ботів та розгортати надійну інфраструктуру.</p>
-        <a href="#contact" class="btn-large">Отримати консультацію</a>
+        <h1>Перетворюємо рутину на автоматичні процеси</h1>
+        <p>Ми налаштовуємо власну IT-інфраструктуру для вашого бізнесу: від розумних Telegram-ботів зі штучним інтелектом до незалежних серверів та глибоких CRM-інтеграцій.</p>
+        <a href="#contact" class="btn-large">Замовити аудит процесів</a>
     </section>
 
-    <!-- Послуги -->
-    <section id="services" class="services">
-        <h2 class="section-title">Що я пропоную</h2>
-        <div class="grid">
-            <!-- Картка 1 -->
-            <div class="card">
-                <div class="card-icon">⚙️</div>
-                <h3>Інтеграції в n8n</h3>
-                <p>Створення складних сценаріїв автоматизації. Зв'язую CRM, Google Таблиці, месенджери та платіжні системи без зайвого коду.</p>
+    <section id="solutions" class="section-wrapper">
+        <h2 class="section-title">Як ми допомагаємо бізнесу рости</h2>
+        <p class="section-subtitle">Рішення, які економлять сотні годин роботи вашої команди та надійно захищають корпоративні дані.</p>
+
+        <div class="grid-services">
+            
+            <!-- Послуга 1: n8n -->
+            <div class="service-card">
+                <div class="icon-wrap">⚙️</div>
+                <h3>Незалежна автоматизація (n8n)</h3>
+                <p>Економія на щомісячних підписках (Make/Zapier). Ми розгортаємо платформу n8n на ваших потужностях. Ваші дані більше не передаються третім особам, а процеси працюють на вас 24/7 без обмежень по кількості операцій.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Власний сервер</span>
+                    <span class="tech-tag">VPS/VDS</span>
+                    <span class="tech-tag">Docker</span>
+                </div>
             </div>
-            <!-- Картка 2 -->
-            <div class="card">
-                <div class="card-icon">🤖</div>
-                <h3>Telegram Боти</h3>
-                <p>Розробка розумних ботів для підтримки клієнтів, прийому замовлень або внутрішньої маршрутизації завдань команди.</p>
+
+            <!-- Послуга 2: Боти з AI -->
+            <div class="service-card">
+                <div class="icon-wrap">🤖</div>
+                <h3>Розумні Telegram-боти з AI</h3>
+                <p>Розробляємо ботів, які не просто відповідають за шаблоном, а розуміють контекст. Інтеграція штучного інтелекту (ChatGPT/Claude) дозволяє боту консультувати клієнтів, продавати послуги та закривати заперечення замість живого менеджера.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Telegram API</span>
+                    <span class="tech-tag">OpenAI</span>
+                    <span class="tech-tag">Воронки продажів</span>
+                </div>
             </div>
-            <!-- Картка 3 -->
-            <div class="card">
-                <div class="card-icon">🐳</div>
-                <h3>Docker & Proxmox</h3>
-                <p>Розгортання ваших додатків на власних серверах (VPS/VDS). Налаштування бекапів, доменів та SSL-сертифікатів.</p>
+
+            <!-- Послуга 3: Бази даних -->
+            <div class="service-card">
+                <div class="icon-wrap">🗄️</div>
+                <h3>Надійне зберігання даних</h3>
+                <p>Впроваджуємо швидкі та безпечні бази даних для вашого бізнесу. Відмовтеся від нестабільних Google Таблиць при великих об'ємах інформації. Налаштовуємо структуру для збереження історії клієнтів, транзакцій та аналітики.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">MongoDB</span>
+                </div>
+            </div>
+
+            <!-- Послуга 4: Календарі -->
+            <div class="service-card">
+                <div class="icon-wrap">📅</div>
+                <h3>Синхронізація зустрічей та CRM</h3>
+                <p>Забудьте про накладки в розкладі. Ми налаштовуємо автоматичний запис клієнтів (через Calendly або Cal.com) з миттєвою передачею даних у вашу CRM-систему та автоматичними нагадуваннями клієнту в Telegram.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Cal.com</span>
+                    <span class="tech-tag">Calendly</span>
+                    <span class="tech-tag">CRM інтеграції</span>
+                </div>
+            </div>
+
+            <!-- Послуга 5: Веб-додатки -->
+            <div class="service-card">
+                <div class="icon-wrap">💻</div>
+                <h3>Веб-додатки без дорогого бекенду</h3>
+                <p>Створюємо повноцінні кастомні веб-застосунки для ваших потреб (особисті кабінети, внутрішні дашборди). Використовуємо n8n як потужний "двигун" (бекенд) та бази даних, що значно здешевлює та прискорює розробку.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Web Apps</span>
+                    <span class="tech-tag">API</span>
+                    <span class="tech-tag">n8n Backend</span>
+                </div>
+            </div>
+
+            <!-- Послуга 6: Форми -->
+            <div class="service-card">
+                <div class="icon-wrap">📝</div>
+                <h3>Генерація лідів: Квізи та Форми</h3>
+                <p>Розробляємо інтерактивні форми опитування для вашого сайту. Дані не губляться на пошті, а одразу потрапляють у вашу воронку продажів, сповіщаючи менеджерів у робочий чат з повною інформацією про клієнта.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Lead Generation</span>
+                    <span class="tech-tag">Webhooks</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cases" class="section-wrapper cases-section">
+        <h2 class="section-title">Реалізовані кейси</h2>
+        <p class="section-subtitle">Приклади того, як автоматизація вже працює та приносить прибуток моїм клієнтам.</p>
+
+        <div class="grid-cases">
+            <!-- Кейс 1 -->
+            <div class="case-card">
+                <div class="case-content">
+                    <h3>AI-Бот для служби підтримки інтернет-магазину</h3>
+                    <p>Розроблено Telegram-бота на базі штучного інтелекту, який розпізнає запити користувачів, консультує по товарах з бази (PostgreSQL) та переводить складні питання на живого оператора.</p>
+                    <span class="case-result">✓ Зниження навантаження на менеджерів на 45%</span>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Telegram API</span>
+                        <span class="tech-tag">OpenAI</span>
+                        <span class="tech-tag">n8n</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кейс 2 -->
+            <div class="case-card">
+                <div class="case-content">
+                    <h3>Автоматизація запису для приватної клініки</h3>
+                    <p>Інтегровано віджет Cal.com на сайт клієнта. При бронюванні часу n8n автоматично створює картку пацієнта у внутрішній CRM системі та надсилає SMS-нагадування за добу до візиту.</p>
+                    <span class="case-result">✓ Жодного втраченого ліда (0% людського фактору)</span>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Cal.com</span>
+                        <span class="tech-tag">CRM Webhooks</span>
+                        <span class="tech-tag">REST API</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кейс 3 -->
+            <div class="case-card">
+                <div class="case-content">
+                    <h3>Маршрутизація лідів з квіз-форм</h3>
+                    <p>Створено багатокрокову форму для сайту послуг. Після заповнення дані миттєво обробляються через n8n на власному сервері, записуються в Google Sheets та відправляються у Telegram-групу відділу продажів.</p>
+                    <span class="case-result">✓ Швидкість обробки заявки скоротилася до 2 секунд</span>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Docker Container</span>
+                        <span class="tech-tag">Webhooks</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Секція з Формою -->
-    <section id="contact" class="contact">
-        <h2 class="section-title">Готові почати?</h2>
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Готові оптимізувати свій бізнес?</h2>
+        <p class="section-subtitle">Опишіть вашу задачу, і наші спеціалісти запропонують найкращу архітектуру рішення.</p>
         
         <div class="form-container">
-            <!-- Ваша форма -->
             <form id="webhookForm">
-                <h3>Залишити запитання</h3>
-                <p class="subtitle">Опишіть вашу задачу, і я зв'яжуся з вами найближчим часом через Telegram.</p>
+                <label for="name">Ваше ім'я або назва компанії</label>
+                <input type="text" id="name" name="name" placeholder="Наприклад: Олександр, ТОВ 'Логістика'" required>
                 
-                <label for="name">Ваше ім'я</label>
-                <input type="text" id="name" name="name" placeholder="Наприклад: Олександр" required>
+                <label for="tg_user_id">Ваш Telegram (username або ID)</label>
+                <input type="text" id="tg_user_id" name="tg_user_id" placeholder="@username або 12345678" required>
                 
-                <label for="tg_user_id">Telegram User ID</label>
-                <input type="text" id="tg_user_id" name="tg_user_id" placeholder="Наприклад: 12345678" required>
+                <label for="question">Який процес хочете автоматизувати?</label>
+                <textarea id="question" name="question" placeholder="Наприклад: Потрібно щоб бот приймав заявки з сайту, записував їх у PostgreSQL та нагадував клієнтам про запис через Cal.com..." required></textarea>
                 
-                <label for="question">Ваше питання або задача</label>
-                <textarea id="question" name="question" placeholder="Розкажіть коротко, що потрібно зробити..." required></textarea>
-                
-                <button type="submit" id="submitBtn">Відправити запит</button>
+                <button type="submit" id="submitBtn">Надіслати запит команді</button>
             </form>
         </div>
     </section>
 
-    <!-- Футер -->
     <footer>
-        <p>&copy; 2026 Elijah. Всі права захищені.</p>
+        <p>&copy; 2026 SystemFlow. Інженерія бізнес-процесів.</p>
     </footer>
 
-    <!-- Скрипт обробки форми -->
     <script>
         const form = document.getElementById('webhookForm');
         const btn = document.getElementById('submitBtn');
@@ -294,16 +264,16 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            const WEBHOOK_URL = 'https://elijah.thebeststore.website/webhook/398d2819-0798-4a4b-88ab-35f0d51e4e6e'; 
+            // ВАЖЛИВО: Замініть цей рядок на ваш Webhook URL (Production) з n8n
+            const WEBHOOK_URL = 'ВАШ_URL_З_N8N_СЮДИ'; 
 
-            // Змінюємо стан кнопки на час відправки
             btn.disabled = true;
-            btn.innerText = 'Відправка...';
+            btn.innerText = 'Відправлення даних...';
 
             const formData = new FormData(form);
             const data = Object.fromEntries(formData.entries());
 
-            // ВИПРАВЛЕННЯ: Автоматично видаляємо пробіли з tg_user_id
+            // Очищення від пробілів
             if (data.tg_user_id) {
                 data.tg_user_id = data.tg_user_id.trim();
             }
@@ -316,7 +286,7 @@
                 });
 
                 if (response.ok) {
-                    alert('Дякую! Ваш запит успішно відправлено. Я відповім вам у Telegram.');
+                    alert('Запит успішно відправлено! Наш менеджер зв\'яжеться з вами найближчим часом для обговорення деталей.');
                     form.reset();
                 } else {
                     alert('Вибачте, сталася помилка сервера. Спробуйте пізніше.');
@@ -325,9 +295,8 @@
                 console.error('Error:', error);
                 alert('Не вдалося з’єднатися з сервером. Перевірте підключення до інтернету.');
             } finally {
-                // Повертаємо кнопку в початковий стан
                 btn.disabled = false;
-                btn.innerText = 'Відправити запит';
+                btn.innerText = 'Надіслати запит команді';
             }
         });
     </script>
